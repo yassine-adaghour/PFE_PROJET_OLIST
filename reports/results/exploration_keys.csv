@@ -1,0 +1,16 @@
+table,colonne,valeurs_manquantes,valeurs_distinctes,lignes,unique_sur_lignes_non_nulles,doublons_non_nulls
+olist_customers,customer_id,0,99441,99441,True,0
+olist_customers,customer_unique_id,0,96096,99441,False,3345
+olist_orders,order_id,0,99441,99441,True,0
+olist_orders,customer_id,0,99441,99441,True,0
+olist_order_items,order_id,0,98666,112650,False,13984
+olist_order_items,order_item_id,0,21,112650,False,112629
+olist_order_items,product_id,0,32951,112650,False,79699
+olist_order_items,seller_id,0,3095,112650,False,109555
+olist_order_payments,order_id,0,99440,103886,False,4446
+olist_order_reviews,review_id,0,98410,99224,False,814
+olist_order_reviews,order_id,0,98673,99224,False,551
+olist_products,product_id,0,32951,32951,True,0
+olist_sellers,seller_id,0,3095,3095,True,0
+olist_geolocation,geolocation_zip_code_prefix,0,19015,1000163,False,981148
+product_category_name_translation,product_category_name,0,71,71,True,0

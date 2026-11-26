@@ -1,0 +1,7 @@
+table_source,colonne_source,table_cible,colonne_cible,statut,references_sans_correspondance
+olist_orders,customer_id,olist_customers,customer_id,Vérifiée,0
+olist_order_items,order_id,olist_orders,order_id,Vérifiée,0
+olist_order_items,product_id,olist_products,product_id,Vérifiée,0
+olist_order_items,seller_id,olist_sellers,seller_id,Vérifiée,0
+olist_order_payments,order_id,olist_orders,order_id,Vérifiée,0
+olist_order_reviews,order_id,olist_orders,order_id,Vérifiée,0

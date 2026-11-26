@@ -1,0 +1,22 @@
+{
+  "nombre_csv_trouves": 9,
+  "nombre_tables_chargees": 9,
+  "tables_non_chargees": [],
+  "fichiers_attendus_manquants": [],
+  "nombre_total_lignes": 1550922,
+  "nombre_total_colonnes_table_par_table": {
+    "olist_customers": 5,
+    "olist_geolocation": 5,
+    "olist_order_items": 7,
+    "olist_order_payments": 5,
+    "olist_order_reviews": 7,
+    "olist_orders": 8,
+    "olist_products": 9,
+    "olist_sellers": 4,
+    "product_category_name_translation": 2
+  },
+  "tables_avec_doublons_complets": [
+    "olist_geolocation"
+  ],
+  "colonnes_avec_valeurs_manquantes": 13
+}
