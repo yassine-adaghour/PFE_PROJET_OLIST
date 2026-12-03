@@ -1,0 +1,20 @@
+CODE DE MOHAMMED (Personne 2), SEMAINES 1 A 5  -  sans rapports ni notebooks
+==========================================================================
+Semaine 1 : etude des cles et relations (notebook seulement : pas de code ici)
+Semaine 2 : src/etl/{config,join,controle_chargement,to_mysql}.py, sql/schema.sql, .env.example, tests/test_etl.py
+Semaine 3 : src/kpi/logistics.py                        tests/test_logistics.py
+Semaine 4 : src/mining/apriori_rules.py                 tests/test_apriori_rules.py
+Semaine 5 : app/main.py, app/pages/*.py, src/app/donnees_app.py, app/captures_statiques.py   tests/test_dashboard.py
+
+Les dossiers ont les memes chemins que le depot principal : copier le contenu dans la racine du projet.
+Fusion avec le depot de Yassin : ne rien ecraser de ses fichiers (clean.py, load.py, indicators.py, did.py, ...).
+Seuls fichiers qui peuvent exister deja chez lui : src/etl/config.py, src/etl/to_mysql.py (voir Pour_Yassin_semaine2.md).
+
+Donnees : mettre les CSV nettoyes dans data/processed/ (non fournis ici).
+reports/results/ contient les exports CSV de S3 et S4 (l'application les lit ; elle recalcule S4 s'ils manquent).
+DiD : la page Analyste lit reports/results/did_resultats.csv (Yassin) : categorie, effet, p_value.
+
+Installation :  pip install -r requirements_mohammed.txt
+Tests        :  python -m unittest discover -s tests
+Application  :  streamlit run app/main.py
+MySQL        :  copier .env.example en .env, puis python src/etl/to_mysql.py
