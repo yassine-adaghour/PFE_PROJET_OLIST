@@ -1,0 +1,85 @@
+support,itemsets,length
+0.2793914246196404,frozenset({'furniture_decor'}),1
+0.27247579529737204,frozenset({'bed_bath_table'}),1
+0.14107883817427386,frozenset({'housewares'}),1
+0.12863070539419086,frozenset({'baby'}),1
+0.09820193637621023,frozenset({'garden_tools'}),1
+0.09681881051175657,"frozenset({'bed_bath_table', 'furniture_decor'})",2
+0.0954356846473029,frozenset({'health_beauty'}),1
+0.09266943291839558,frozenset({'sports_leisure'}),1
+0.0912863070539419,frozenset({'cool_stuff'}),1
+0.06915629322268327,frozenset({'computers_accessories'}),1
+0.06915629322268327,frozenset({'home_confort'}),1
+0.06915629322268327,frozenset({'toys'}),1
+0.059474412171507604,"frozenset({'home_confort', 'bed_bath_table'})",2
+0.05532503457814661,frozenset({'watches_gifts'}),1
+0.048409405255878286,frozenset({'auto'}),1
+0.042876901798063624,frozenset({'stationery'}),1
+0.03734439834024896,frozenset({'telephony'}),1
+0.035961272475795295,frozenset({'home_construction'}),1
+0.034578146611341634,frozenset({'perfumery'}),1
+0.03319502074688797,"frozenset({'housewares', 'furniture_decor'})",2
+0.0318118948824343,frozenset({'electronics'}),1
+0.027662517289073305,"frozenset({'cool_stuff', 'baby'})",2
+0.027662517289073305,"frozenset({'housewares', 'bed_bath_table'})",2
+0.02627939142461964,"frozenset({'baby', 'toys'})",2
+0.024896265560165973,frozenset({'construction_tools_lights'}),1
+0.02351313969571231,"frozenset({'baby', 'bed_bath_table'})",2
+0.02351313969571231,frozenset({'construction_tools_construction'}),1
+0.022130013831258646,"frozenset({'garden_tools', 'furniture_decor'})",2
+0.02074688796680498,frozenset({'office_furniture'}),1
+0.02074688796680498,frozenset({'luggage_accessories'}),1
+0.02074688796680498,frozenset({'furniture_living_room'}),1
+0.019363762102351315,"frozenset({'health_beauty', 'sports_leisure'})",2
+0.017980636237897647,"frozenset({'furniture_decor', 'home_construction'})",2
+0.016597510373443983,"frozenset({'baby', 'furniture_decor'})",2
+0.016597510373443983,frozenset({'market_place'}),1
+0.015214384508990318,"frozenset({'health_beauty', 'bed_bath_table'})",2
+0.015214384508990318,"frozenset({'housewares', 'sports_leisure'})",2
+0.015214384508990318,"frozenset({'health_beauty', 'perfumery'})",2
+0.015214384508990318,"frozenset({'housewares', 'garden_tools'})",2
+0.015214384508990318,"frozenset({'construction_tools_lights', 'furniture_decor'})",2
+0.013831258644536652,"frozenset({'cool_stuff', 'bed_bath_table'})",2
+0.013831258644536652,frozenset({'pet_shop'}),1
+0.013831258644536652,frozenset({'fashion_bags_accessories'}),1
+0.012448132780082987,frozenset({'costruction_tools_garden'}),1
+0.011065006915629323,frozenset({'drinks'}),1
+0.011065006915629323,"frozenset({'computers_accessories', 'garden_tools'})",2
+0.011065006915629323,frozenset({'consoles_games'}),1
+0.011065006915629323,frozenset({'food'}),1
+0.009681881051175657,"frozenset({'furniture_living_room', 'furniture_decor'})",2
+0.009681881051175657,frozenset({'construction_tools_safety'}),1
+0.009681881051175657,"frozenset({'watches_gifts', 'furniture_decor'})",2
+0.009681881051175657,frozenset({'musical_instruments'}),1
+0.009681881051175657,"frozenset({'cool_stuff', 'toys'})",2
+0.009681881051175657,"frozenset({'garden_tools', 'home_construction'})",2
+0.008298755186721992,frozenset({'kitchen_dining_laundry_garden_furniture'}),1
+0.008298755186721992,frozenset({'art'}),1
+0.008298755186721992,frozenset({'audio'}),1
+0.008298755186721992,"frozenset({'home_confort', 'furniture_decor'})",2
+0.008298755186721992,"frozenset({'cool_stuff', 'telephony'})",2
+0.008298755186721992,"frozenset({'stationery', 'toys'})",2
+0.008298755186721992,frozenset({'small_appliances'}),1
+0.008298755186721992,"frozenset({'audio', 'watches_gifts'})",2
+0.008298755186721992,"frozenset({'telephony', 'computers_accessories'})",2
+0.006915629322268326,frozenset({'books_general_interest'}),1
+0.006915629322268326,"frozenset({'watches_gifts', 'sports_leisure'})",2
+0.006915629322268326,"frozenset({'stationery', 'luggage_accessories'})",2
+0.006915629322268326,"frozenset({'art', 'furniture_decor'})",2
+0.006915629322268326,"frozenset({'computers_accessories', 'auto'})",2
+0.006915629322268326,"frozenset({'bed_bath_table', 'office_furniture'})",2
+0.006915629322268326,"frozenset({'cool_stuff', 'computers_accessories'})",2
+0.006915629322268326,"frozenset({'electronics', 'computers_accessories'})",2
+0.006915629322268326,"frozenset({'housewares', 'baby'})",2
+0.006915629322268326,"frozenset({'construction_tools_construction', 'garden_tools'})",2
+0.005532503457814661,frozenset({'books_technical'}),1
+0.005532503457814661,frozenset({'food_drink'}),1
+0.005532503457814661,frozenset({'industry_commerce_and_business'}),1
+0.005532503457814661,"frozenset({'bed_bath_table', 'garden_tools'})",2
+0.005532503457814661,"frozenset({'baby', 'garden_tools'})",2
+0.005532503457814661,"frozenset({'cool_stuff', 'furniture_decor'})",2
+0.005532503457814661,"frozenset({'housewares', 'computers_accessories'})",2
+0.005532503457814661,"frozenset({'furniture_decor', 'office_furniture'})",2
+0.005532503457814661,"frozenset({'health_beauty', 'stationery'})",2
+0.005532503457814661,"frozenset({'housewares', 'stationery'})",2
+0.005532503457814661,"frozenset({'sports_leisure', 'toys'})",2
