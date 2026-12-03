@@ -28,7 +28,7 @@ def avis_unique(reviews):
 
 def lignes_articles(t):
     """Une ligne par article vendu, avec la commande, le client, le produit, la catégorie anglaise et le vendeur."""
-    tr = t["product_category_name_translation"]
+    tr = t["category_translation"]
     produits = t["products"][["product_id", "product_category_name"]].merge(tr, on="product_category_name", how="left")
     # catégorie sans traduction (ou « inconnu ») : on garde le nom d'origine, « inconnu » devient unknown
     produits["categorie"] = produits["product_category_name_english"].fillna(produits["product_category_name"]).replace({"inconnu": "unknown"})
