@@ -4,7 +4,7 @@ Semaine 1 : etude des cles et relations (notebook seulement : pas de code ici)
 Semaine 2 : src/etl/{config,join,controle_chargement,to_mysql}.py, sql/schema.sql, .env.example, tests/test_etl.py
 Semaine 3 : src/kpi/logistics.py                        tests/test_logistics.py
 Semaine 4 : src/mining/apriori_rules.py                 tests/test_apriori_rules.py
-Semaine 5 : app/main.py, app/pages/*.py, src/app/donnees_app.py, app/captures_statiques.py   tests/test_dashboard.py
+Semaine 5 : app/main.py, app/composants.py, app/graphiques.py, src/app/donnees_app.py, app/captures_statiques.py   tests/test_dashboard.py
 
 Les dossiers ont les memes chemins que le depot principal : copier le contenu dans la racine du projet.
 Fusion avec le depot de Yassin : ne rien ecraser de ses fichiers (clean.py, load.py, indicators.py, did.py, ...).

@@ -1,107 +1,109 @@
-"""Captures statiques des 3 profils du dashboard (rendu HTML des mêmes données que app/main.py).
+"""Captures statiques des pages du tableau de bord : rendu HTML avec le MÊME thème (src/app/theme.py), les mêmes éléments (composants.elements_page)
+et les mêmes graphiques que app/main.py.
 
-Ce n'est PAS une capture du serveur Streamlit : c'est un rendu fidèle du contenu des pages (mêmes KPI, figures, tableaux,
-avertissements), utile pour le rapport et la présentation quand Streamlit n'est pas disponible.
-
-Usage : python app/captures_statiques.py   ->  outputs/app/captures/<profil>.png
+Ce n'est PAS une capture du serveur Streamlit (les widgets natifs - filtres, onglets - sont simulés par du HTML) : c'est un contrôle visuel du CONTENU et du style,
+utile pour le rapport et la présentation quand Streamlit n'est pas disponible. Usage : python app/captures_statiques.py   ->  outputs/app/captures/<page>.png
 """
-import base64
 import html
 import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import composants  # noqa: E402
+
+from src.app import composants_html as ch  # noqa: E402
 from src.app import donnees_app as da  # noqa: E402
+from src.app import theme  # noqa: E402
 
-CSS = """
-body{margin:0;font-family:'Source Sans Pro',Arial,sans-serif;background:#fff;color:#262730;display:flex}
-aside{width:230px;background:#f0f2f6;padding:24px 18px;min-height:100vh;box-sizing:border-box;flex:none}
-aside h3{margin:0 0 12px;font-size:15px}
-.r{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:15px}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid #9aa0a6;box-sizing:border-box}
-.on .dot{border:4px solid #ff4b4b}
-aside p{font-size:12px;color:#6b7280;margin-top:30px}
-main{flex:1;padding:28px 40px;max-width:1080px}
-h1{font-size:30px;margin:0 0 18px}
-h2{font-size:20px;margin:26px 0 8px}
-.k{display:flex;gap:16px;margin-bottom:14px}
-.k div{flex:1;background:#f7f8fa;border-radius:8px;padding:12px 14px}
-.k b{display:block;font-size:12px;color:#6b7280;font-weight:600}
-.k span{font-size:26px}
-.k small{display:block;color:#8a919a;font-size:11px;margin-top:2px}
-.w{background:#fff8e1;border-left:4px solid #f0b429;padding:10px 14px;margin:8px 0;font-size:14px;border-radius:4px}
-img{max-width:100%;border:1px solid #eee}
-.f{font-size:12px;color:#444;margin:6px 0}
-.c{font-size:13px;color:#6b7280;margin:4px 0 0}
-table{border-collapse:collapse;font-size:12.5px;width:100%}
-th,td{border-bottom:1px solid #e5e7eb;padding:5px 8px;text-align:left}
-th{background:#f7f8fa}
+CSS_STATIQUE = """
+body{margin:0;display:flex;background:#F4F6FB}
+aside{width:236px;min-height:100vh;background:#0B1630;padding:16px 14px;box-sizing:border-box;flex:none}
+.nav{display:block;padding:9px 12px;border-radius:12px;color:#AEB8D0;font-size:14px;margin:2px 0}
+.nav.on{background:#2F4BDA;color:#fff;font-weight:600}
+main{flex:1;padding:20px 32px 40px 32px;max-width:1280px}
+.pilules{display:flex;gap:10px;margin:4px 0 14px 0;align-items:center;flex-wrap:wrap}
+.pil{background:#fff;border-radius:999px;padding:8px 16px;font-size:12.5px;box-shadow:0 4px 20px rgba(20,30,80,.06);color:#0F172A}
+.pil small{color:#8A93A6;margin-right:6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.exp{background:#2F4BDA;color:#fff;border-radius:999px;padding:9px 20px;font-weight:600;font-size:13px;box-shadow:0 6px 16px rgba(47,75,218,.3);margin-left:auto}
+.onglets{display:inline-flex;gap:6px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 4px 20px rgba(20,30,80,.06);margin:14px 0 4px 0}
+.onglets span{padding:7px 18px;border-radius:999px;font-weight:600;color:#8A93A6;font-size:13.5px}
+.onglets span.on{background:#2F4BDA;color:#fff}
+.sec-nom{font-size:15px;font-weight:700;margin:20px 0 6px 2px}
+details{background:#fff;border-radius:12px;padding:10px 16px;margin:8px 0;border:1px solid #E8ECF6;font-size:14px}
+.lim{background:#FEF3DC;border-radius:12px;padding:9px 14px;margin:6px 0;font-size:13px;color:#7a5a12}
 """
 
 
-def image_graphique(g, chemin):
-    """Dessine un graphique du contenu de page avec matplotlib (équivalent statique de st.line_chart / st.bar_chart)."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    plt.rcParams["text.parse_math"] = False
-    df = g["df"]
-    fig, ax = plt.subplots(figsize=(8, 3.4))
-    if g["type"] == "ligne":
-        for c in df.columns:
-            ax.plot(range(len(df)), df[c].values, color="#ff4b4b", lw=2)
-        pas = max(1, len(df) // 9)
-        ax.set_xticks(range(0, len(df), pas)); ax.set_xticklabels(df.index[::pas], rotation=45, fontsize=8)
-    elif g["type"] == "barres_h":
-        ax.barh(df.index.astype(str)[::-1], df.iloc[:, 0].values[::-1], color="#ff4b4b")
-        ax.tick_params(axis="y", labelsize=8)
+def _menu(actif):
+    out = f'<div class="ob-logo"><img src="{ch.logo_uri()}"><b>Olist BI</b></div>'
+    for groupe, pages in composants.GROUPES_MENU:
+        out += ch.nav_titre(groupe)
+        out += "".join(f'<span class="nav{" on" if p == actif else ""}">{html.escape(composants.LIBELLES_MENU[p])}</span>' for p in pages)
+    out += ch.nav_titre("Filtres") + '<span class="nav">Réinitialiser les filtres</span>' + f'<div class="ob-version">Olist BI · {theme.VERSION}<br>Données 2016-2018</div>'
+    return out
+
+
+def _filtres(nom, kw):
+    if nom not in da.PROFILS:
+        return '<div class="pilules"><span class="exp">⬇ Exporter</span></div>'
+    p = [("Période", f"{kw.get('debut', da.DEBUT)} → {kw.get('fin', da.FIN)}"), ("État", kw.get("etat", "Tous"))]
+    if nom in ("Manager", "Logisticien"):
+        p += [("Catégorie", kw.get("categorie", "Toutes")), ("Paiement", kw.get("paiement", "Tous"))]
+    if nom == "Manager":
+        p.append(("Statut", kw.get("statut", "Tous")))
+    pil = "".join(f'<span class="pil"><small>{a}</small>{html.escape(str(b))}</span>' for a, b in p)
+    return f'<div class="ob-filtres-titre">Filtres</div><div class="pilules">{pil}<span class="exp">⬇ Exporter</span></div>'
+
+
+def page_html(nom, page, kw=None):
+    res = composants.elements_page(nom, page)
+    corps = [ch.en_tete(composants.TITRES.get(nom, nom), page.get("question", ""), n_commandes=composants._sous_titre(nom, page)[1]), _filtres(nom, kw or {})]
+    if res["resume"]:
+        corps.append(ch.resume(res["resume"]))
+    if res["vide"]:
+        corps += [f'<div class="lim">{html.escape(m)}</div>' for m in res["avertissements"]]
     else:
-        ax.bar(df.index.astype(str), df.iloc[:, 0].values, color="#ff4b4b")
-        ax.tick_params(axis="x", labelsize=8, rotation=15)
-    ax.grid(alpha=0.3); ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout(); fig.savefig(chemin, dpi=110); plt.close(fig)
+        corps += [res["kpis"], res["alertes"]]
+        if res["limites"]:
+            corps.append(f"<details open><summary>Limites et points d'attention ({len(res['limites'])})</summary>" + "".join(f'<div class="lim">{html.escape(m)}</div>' for m in res["limites"]) + "</details>")
+        noms = [s for s, _ in res["sections"]]
+        for i, (s, els) in enumerate(res["sections"]):
+            if len(noms) > 1:
+                corps.append('<div class="onglets">' + "".join(f'<span class="{"on" if j == i else ""}">{html.escape(x)}</span>' for j, x in enumerate(noms)) + "</div>")
+            for el in els:
+                if el[0] == "html":
+                    corps.append(el[1])
+                elif el[0] == "expander":
+                    corps.append(f"<details><summary>{html.escape(el[1])}</summary><div class='ob-texte'>{ch.md_html(el[2])}</div></details>")
+                elif el[0] == "tableau":
+                    corps.append(ch.carte(el[1], ch.tableau_style(el[2]), pleine=True))
+    return (f"<html><head><meta charset='utf-8'><style>{theme.css().replace('<style>', '').replace('</style>', '')}{CSS_STATIQUE}</style></head>"
+            f"<body><aside>{_menu(nom)}</aside><main>{''.join(corps)}</main></body></html>")
 
 
-def page_html(profil, page, filtres_txt, dossier_fig):
-    prof = "".join(f'<div class="r{" on" if p == profil else ""}"><span class="dot"></span>{p}</div>' for p in da.PROFILS)
-    k = "".join(f"<div><b>{html.escape(a)}</b><span>{html.escape(b)}</span><small>{html.escape(c)}</small></div>" for a, b, c in page["kpis"])
-    w = "".join(f'<div class="w">{html.escape(m)}</div>' for m in page["avertissements"])
-    figs = ""
-    for i, g in enumerate(page["graphiques"]):
-        chemin = dossier_fig / f"{profil.lower()}_{i}.png"
-        image_graphique(g, chemin)
-        b64 = base64.b64encode(chemin.read_bytes()).decode()
-        figs += f'<h2>{html.escape(g["titre"])}</h2><img src="data:image/png;base64,{b64}" style="width:62%"><p class="c">{html.escape(g["lecture"])}</p>'
-    tabs = ""
-    for titre, df in page["tables"]:
-        tabs += f"<h2>{html.escape(titre)}</h2>" + df.to_html(index=False, border=0, escape=True)
-    return (f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body><aside><h3>Profil</h3>{prof}"
-            f"<p class='f'>{filtres_txt}</p><p>Données Olist, janvier 2017 à août 2018. CA = commandes livrées, hors transport.</p></aside>"
-            f"<main><h1>Profil {profil}</h1><div class='k'>{k}</div>{w}{figs}{tabs}</main></body></html>")
+CAS = [("accueil", "Accueil", {}), ("manager", "Manager", {}), ("manager_6mois", "Manager", {"debut": "2018-03", "fin": "2018-08"}), ("logisticien", "Logisticien", {}),
+       ("analyste", "Analyste", {}), ("qualite", "Qualité", {}), ("manager_sp_nov2017", "Manager", {"debut": "2017-11", "fin": "2017-11", "etat": "SP"})]
 
 
-def main():
+def main(cas=None, sortie=None):
     from playwright.sync_api import sync_playwright
-    sortie = RACINE / "outputs" / "app"
-    (sortie / "captures").mkdir(parents=True, exist_ok=True)
-    (sortie / "figures_s5").mkdir(exist_ok=True)
+    sortie = Path(sortie) if sortie else RACINE / "outputs" / "app" / "captures"
+    sortie.mkdir(parents=True, exist_ok=True)
     t = da.charger()
-    cas = [("manager", "Manager", {}, "Période : 2017-01 à 2018-08<br>État : Tous les États"),
-           ("logisticien", "Logisticien", {}, "Période : 2017-01 à 2018-08<br>État : Tous les États"),
-           ("analyste", "Analyste", {}, "Paniers minimum : 10<br>IC 95 % > 1 : oui"),
-           ("manager_sp_nov2017", "Manager", {"debut": "2017-11", "fin": "2017-11", "etat": "SP"}, "Période : 2017-11 à 2017-11<br>État : SP")]
     with sync_playwright() as p:
         nav = p.chromium.launch()
-        for nom, profil, kw, txt in cas:
-            page = da.construire_page(profil, t, **kw)
-            pg = nav.new_page(viewport={"width": 1400, "height": 900}, device_scale_factor=1.5)
-            pg.set_content(page_html(profil, page, txt, sortie / "figures_s5"))
-            pg.screenshot(path=str(sortie / "captures" / f"{nom}.png"), full_page=True)
+        for fichier, page_nom, kw in (cas or CAS):
+            page = da.construire_page(page_nom, t, **kw)
+            pg = nav.new_page(viewport={"width": 1500, "height": 900}, device_scale_factor=1)
+            pg.set_content(page_html(page_nom, page, kw))
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(sortie / f"{fichier}.png"), full_page=True)
             pg.close()
         nav.close()
-    print("captures écrites dans", sortie / "captures")
+    print("captures écrites dans", sortie)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 pandas
 numpy
+scipy
 matplotlib
 streamlit
 mysql-connector-python
