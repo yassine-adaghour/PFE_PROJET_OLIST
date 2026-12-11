@@ -1,0 +1,2 @@
+categorie_test,categories_controle,date_promotion_simulee,effet_promotion_simule,bruit_simule,pvalue_tendances_paralleles,did_estime,pvalue_did,intervalle_confiance_bas,intervalle_confiance_haut,coefficient_placebo,pvalue_placebo
+health_beauty,"furniture_decor, sports_leisure, watches_gifts, bed_bath_table",2018-01-29,0.2,0.05,0.6393477336761095,2651.28516560802,8.733701469881946e-43,2272.2864210285197,3030.2839101875206,149.7256503062204,0.1403130316783626
